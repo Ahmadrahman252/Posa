@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSA | Skuad Land of Dawn</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+        /* --- Variabel & Gaya Dasar --- */
+        :root {
+            --primary-color: #E57A44;      /* Burnt Orange */
+            --secondary-color: #4A442D;   /* Olive Green */
+            --background-color: #F7F5E6;  /* Creamy White */
+            --text-color: #3D3522;        /* Dark Brown */
+            --header-font: 'Playfair Display', serif;
+            --body-font: 'Montserrat', sans-serif;
+            --card-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            --border-radius: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--body-font);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container { max-width: 1200px; margin: auto; padding: 0 2rem; }
+        
+        /* --- Animasi Fade-in --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 2rem; position: sticky; top: 0;
+            background: rgba(247, 245, 230, 0.8);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            z-index: 100; border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .nav-logo {
+            font-family: var(--header-font); font-size: 1.8rem;
+            font-weight: 700; color: var(--secondary-color); text-decoration: none;
+        }
+
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { color: var(--secondary-color); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary-color); }
+        
+        /* --- Hero Section --- */
+        .hero {
+            display: flex; align-items: center; min-height: 90vh;
+            padding: 4rem 2rem; gap: 3rem;
+        }
+        .hero-text { flex: 1; }
+        .hero-text h1 {
+            font-family: var(--header-font); font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--secondary-color); margin-bottom: 1rem; line-height: 1.2;
+        }
+        .hero-text p { font-size: 1.1rem; margin-bottom: 2rem; max-width: 500px; }
+        .hero-text .btn {
+            background: var(--primary-color); color: white; padding: 1rem 2.5rem;
+            border-radius: 50px; text-decoration: none; font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s; display: inline-block;
+        }
+        .hero-text .btn:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(229, 122, 68, 0.3); }
+        .hero-image { flex: 1; text-align: center; }
+        .hero-image img {
+            max-width: 100%; width: 450px; height: auto;
+            border-radius: var(--border-radius); box-shadow: var(--card-shadow);
+        }
+        
+        /* --- Gaya Section Umum --- */
+        .section { padding: 6rem 0; text-align: center; }
+        .section-title {
+            font-family: var(--header-font); font-size: clamp(2.2rem, 4vw, 2.8rem);
+            margin-bottom: 1.5rem;
+        }
+        .section-subtitle { max-width: 700px; margin: 0 auto 4rem auto; font-size: 1.1rem; }
+
+        /* --- Values Section --- */
+        .values-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem; text-align: left;
+        }
+        .value-card {
+            background: white; padding: 2.5rem; border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow); transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .value-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+        .value-card i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 1rem; }
+        .value-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        
+        /* --- Bagian Tim --- */
+        .team-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem; 
+        }
+        .team-card { perspective: 1000px; aspect-ratio: 3 / 4; position: relative; }
+        .team-card-inner {
+            width: 100%; height: 100%; position: relative;
+            transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .team-card:hover .team-card-inner { transform: rotateY(180deg); }
+        .card-face {
+            width: 100%; height: 100%; position: absolute;
+            backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--card-shadow);
+        }
+        .card-front {
+            background-size: cover; background-position: center;
+            display: flex; align-items: flex-end;
+        }
+        .card-front .info { background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); color: white; width: 100%; padding: 1.5rem; }
+        .card-front h3 { font-size: 1.5rem; }
+        .card-front p { font-size: 1rem; color: #ddd; }
+        .card-back {
+            background-color: var(--secondary-color); color: white; transform: rotateY(180deg);
+            padding: 2rem; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+        .card-back p { font-style: italic; font-size: 1.1rem; }
+
+        /* --- Quote Section --- */
+        #quote-box {
+            background: white; border-left: 5px solid var(--primary-color);
+            padding: 2.5rem; margin: 2rem auto; max-width: 80%;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            box-shadow: var(--card-shadow); text-align: left;
+        }
+        #quote-text { font-size: 1.3rem; font-style: italic; }
+        #quote-author { display: block; text-align: right; margin-top: 1rem; font-weight: 700; }
+        
+        /* --- Footer --- */
+        footer {
+            background: var(--secondary-color); color: var(--background-color);
+            padding: 4rem 2rem; text-align: center;
+        }
+        footer h2 { font-family: var(--header-font); margin-bottom: 1rem; }
+
+        /* --- Tampilan Responsif --- */
+        @media (max-width: 992px) {
+            .team-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        }
+
+        /* === PERUBAHAN UNTUK MOBILE DI SINI === */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero {
+                flex-direction: column; text-align: center;
+                min-height: auto; padding: 3rem 1rem;
+            }
+            .hero-text { max-width: 100%; }
+            .hero-image { margin-top: 2rem; }
+            .section { padding: 4rem 1rem; /* Menambahkan padding agar kartu tidak menempel di tepi */ }
+            #quote-box { max-width: 95%; }
+            .values-grid { text-align: center; }
+
+            /* --- GAYA BARU UNTUK TEAM-GRID AGAR BISA DIGESER --- */
+            .team-grid {
+                display: flex; /* 1. Mengubah dari grid ke flexbox */
+                overflow-x: auto; /* 2. Mengizinkan scroll horizontal */
+                flex-wrap: nowrap; /* 3. Memastikan semua kartu dalam satu baris */
+                gap: 1.5rem;
+                /* 4. Menambahkan scroll snap untuk pengalaman geser yang mulus */
+                scroll-snap-type: x mandatory; 
+                /* 5. Padding agar kartu pertama dan terakhir tidak menempel di tepi layar */
+                padding: 1rem;
+                /* 6. Menghilangkan scrollbar bawaan browser */
+                -ms-overflow-style: none;  /* IE and Edge */
+                scrollbar-width: none;  /* Firefox */
+            }
+            .team-grid::-webkit-scrollbar {
+                display: none; /* Chrome, Safari, Opera */
+            }
+
+            /* --- GAYA BARU UNTUK TEAM-CARD AGAR SESUAI --- */
+            .team-card {
+                flex: 0 0 75%; /* 7. Setiap kartu akan memiliki lebar 75% dari layar */
+                scroll-snap-align: center; /* 8. Memposisikan kartu di tengah saat scroll berhenti */
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="nav-logo">POSA</a>
+        <div class="nav-links">
+            <a href="#strategi">Strategi Kami</a>
+            <a href="#tim">Tim Kami</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+    </nav>
+    
+    <header class="hero container">
+        <div class="hero-text reveal">
+            <h1>MENUJU MYTHICAL GLORY.</h1>
+            <p>Bukan sekadar tim, kami adalah kesatuan strategi di Land of Dawn. Dengan rotasi cepat dan komunikasi solid, kami siap menaklukkan setiap match.</p>
+            <a href="#tim" class="btn">Kenali Tim Kami</a>
+        </div>
+        <div class="hero-image reveal">
+            <img src="powingg.png" alt="Ilustrasi Skuad Mobile Legends" loading="lazy">
+        </div>
+    </header>
+    
+    <main>
+        <section id="strategi" class="section container">
+            <div class="reveal">
+                <h2 class="section-title">Strategi Kemenangan Kami</h2>
+                <p class="section-subtitle">Tiga pilar yang membuat team fight kami tak terkalahkan dan push turret selalu berhasil.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <i class="fas fa-shoe-prints"></i>
+                    <h3>Rotasi Cepat & Tepat</h3>
+                    <p>Kami tidak pernah diam di satu lane. Pergerakan kami selalu terkoordinasi untuk ganking dan mendukung tim.</p>
+                </div>
+                <div class="value-card reveal">
+                    <i class="fas fa-crosshairs"></i>
+                    <h3>Fokus Pada Objektif</h3>
+                    <p>Turtle, Lord, dan Turret adalah prioritas utama. Kami bermain cerdas, bukan hanya mengejar kill semata.</p>
+                </div>
+                <div class="value-card reveal">
+                    <i class="fas fa-shield-halved"></i>
+                    <h3>Team Fight Solid</h3>
+                    <p>Satu maju, semua maju. Kami saling melindungi dan percaya pada setiap inisiasi yang dilakukan oleh tim.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tim" class="section"> <div class="container reveal">
+                <h2 class="section-title">Starting Five Kami</h2>
+                <p class="section-subtitle">Inilah para punggawa yang siap membawa tim meraih kemenangan di setiap pertandingan.</p>
+            </div>
+            <div class="team-grid"> <div class="team-card reveal">
+                    <div class="team-card-inner">
+                        <div class="card-face card-front" style="background-image: url('ali.jpg');">
+                            <div class="info"><h3>SARLI</h3><p>GOLDLANE</p></div>
+                        </div>
+                        <div class="card-face card-back"><p>"Roamer mana roamer? Masa Marksman-nya ditinggal sendirian."</p></div>
+                    </div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-card-inner">
+                        <div class="card-face card-front" style="background-image: url('aram.jpg');">
+                            <div class="info"><h3>Arham</h3><p>JUNGLER</p></div>
+                        </div>
+                        <div class="card-face card-back"><p>"Retribution miss sekali, dihujatnya sampai season depan."</p></div>
+                    </div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-card-inner">
+                        <div class="card-face card-front" style="background-image: url('hikmal.jpg');">
+                            <div class="info"><h3>Hikmal</h3><p>MIDLANE</p></div>
+                        </div>
+                        <div class="card-face card-back"><p>"Tugas utama: clear minion cepat, terus pura-pura hilang dari map."</p></div>
+                    </div>
+                </div>
+                <div class="team-card reveal">
+                     <div class="team-card-inner">
+                        <div class="card-face card-front" style="background-image: url('ceubel.jpg');">
+                            <div class="info"><h3>Subhan</h3><p>EXPLANE</p></div>
+                        </div>
+                        <div class="card-face card-back"><p>"Gak apa-apa by one sepi, yang penting mental gak kena invasi."</p></div>
+                    </div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-card-inner">
+                        <div class="card-face card-front" style="background-image: url('am.jpg');">
+                            <div class="info"><h3>Rahman</h3><p>ROAM</p></div>
+                        </div>
+                        <div class="card-face card-back"><p>"Badan gue buat kalian semua, yang penting core-nya jadi orang."</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="zen" class="section container reveal">
+            <h2 class="section-title">Quote dari Land of Dawn</h2>
+             <div id="quote-box">
+                <p id="quote-text">"Satu turret yang hancur lebih berharga daripada seribu kill yang sia-sia."</p>
+                <span id="quote-author">- Pro Player Tanpa Nama</span>
+            </div>
+        </section>
+    </main>
+
+    
+
+    <script>
+        // --- Animasi Fade-in saat Scroll (TIDAK BERUBAH) ---
+        const revealElements = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(element => { observer.observe(element); });
+    </script>
+</body>
+</html>
